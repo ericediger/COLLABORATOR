@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="One brief, two independent reviewers and a shared final answer.">
+  <meta name="color-scheme" content="light dark">
+  <title>Collaborator · Local workspace</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="Collaborator home"><img src="/icon.svg" width="32" height="32" alt="">Collaborator <small>0.5</small></a>
+    <button class="button primary wide" id="new-session"><span aria-hidden="true">＋</span> New session</button>
+    <div class="nav-heading">SESSIONS</div>
+    <nav id="session-list" aria-label="Saved sessions"></nav>
+    <div class="sidebar-bottom">
+      <button class="button quiet wide" id="connections"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5"/><path d="M11 12 21 2m-5 5 3 3m-1-5 3 3"/></svg>API keys · app settings</button>
+      <button type="button" class="button quiet wide" id="theme-toggle" aria-pressed="false">Switch theme</button>
+      <details class="storage"><summary>Workspace backups</summary>
+        <button class="button quiet wide" id="import-workspace">Import workspace</button>
+        <button class="button quiet wide" id="export-workspace">Back up workspace</button>
+      </details>
+    </div>
+  </aside>
+  <main id="main">
+    <header class="topbar"><span>Workspace <span class="separator">/</span> New session</span><button type="button" class="button quiet" id="practice"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></svg>Try a practice run</button></header>
+    <section class="page composer">
+      <div class="page-heading">
+        <div><h1>What are we working on?</h1>
+          <p id="mode-description" class="muted">Both models draft independently, review each other’s work and refine one answer.</p>
+        </div>
+      </div>
+      <form id="setup-form">
+        <section class="panel sheet">
+          <div class="form-row"><div class="row-head">
+            <label for="instructions">System prompt <small>Shared by both</small></label>
+            <div class="toolbar"><button type="button" class="text-link" id="saved-prompts">Saved prompts</button><button type="button" class="text-link" id="save-prompt">Save</button></div>
+          </div>
+          <textarea id="instructions" name="instructions" rows="2" placeholder="Set a role, writing style or working principles for both models…"></textarea>
+          <p id="instructions-help" class="small muted" hidden></p>
+          </div>
+          <div class="form-row" id="materials">
+            <div class="row-head"><h2>References <small>Optional</small></h2>
+              <div class="toolbar"><button type="button" class="text-link" id="toggle-references" aria-expanded="false" aria-controls="reference-field">Paste text</button>
+              <button type="button" class="text-link" id="toggle-library" aria-expanded="false" aria-controls="project-choice">Project library</button></div>
+            </div>
+            <label id="reference-field" hidden>Reference text<textarea name="references" rows="4" placeholder="Paste source material here…"></textarea></label>
+            <section id="project-files"></section>
+          </div>
+          <div class="form-row">
+            <label for="brief">Your prompt</label>
+            <textarea name="brief" id="brief" required rows="5" placeholder="Describe what you need, who it’s for and what the result should look like…"></textarea>
+          </div>
+          <div class="form-row model-strip">
+            <button type="button" id="show-models" aria-label="Change models and reasoning effort" aria-controls="model-fields"></button>
+            <label class="check" id="research-option"><input type="checkbox" name="webResearch">Web research</label>
+          </div>
+          <p class="small muted" id="research-help" hidden>Both providers receive your inputs for search. They share their findings before drafting. Search fees may apply.</p>
+          <details class="settings" id="advanced">
+            <summary>Advanced settings <small id="settings-summary"></small></summary>
+            <div class="options">
+              <label>Review process<select name="mode"><option value="thorough">Thorough review</option><option value="quick">Quick bounce · prompt only</option></select></label>
+              <label>Maximum synthesis rounds<input type="number" min="1" max="10" name="maxRounds" step="1" required value="3"></label>
+            </div>
+            <p class="muted small">You decide what happens if the models repeat themselves or reach the round limit. A new version always gets two fresh reviews.</p>
+            <div class="row-head"><h2>Collaborators</h2><button type="button" class="text-link" id="restore-pair">Restore preferred pair</button></div>
+            <div id="model-fields"></div>
+            <label>Evaluation criteria<textarea name="criteria" rows="2" placeholder="What should both reviewers check?"></textarea></label>
+            <label>Session title<input name="title" maxlength="160" placeholder="Generated from your prompt if left blank"></label>
+            <p class="small muted" id="cost-note"></p>
+          </details>
+        </section>
+        <footer class="form-footer">
+          <div><span id="run-note" class="small muted"></span><p id="key-note" class="small"></p></div>
+          <div class="toolbar">
+            <button class="button primary" type="submit" id="start-setup">Start collaboration <span aria-hidden="true">→</span></button>
+            <button class="button quiet" type="submit" value="save">Save for later</button>
+          </div>
+        </footer>
+      </form>
+    </section>
+  </main>
+  <aside id="facilitator-panel" class="facilitator-panel" aria-label="Facilitator chat" hidden></aside>
+  <dialog id="modal" aria-labelledby="modal-title"><div id="modal-content"></div><p class="modal-notice" role="status" hidden></p></dialog>
+  <div id="notice" role="status" aria-live="polite" hidden></div>
+  <input id="import-file" type="file" accept="application/json,.json" hidden>
+</body>
+</html>

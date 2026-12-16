@@ -1,0 +1,32 @@
+# Dependencies, generated builds and test output
+node_modules/
+release/
+runtime/
+BUILD.json
+coverage/
+*.log
+*.zip
+
+# --- Coordination standard v1: secrets and local agent files. Keep this block identical in every application folder. ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.claude/settings.local.json
+.claude/worktrees/
+CLAUDE.local.md
+.DS_Store
+# --- end coordination standard v1. Project-specific personal-data paths go below. ---
+data/
+credentials.json
+server.lock
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+collaborator-workspace*.json
