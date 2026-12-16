@@ -6,14 +6,17 @@
   <meta name="description" content="One brief, two independent reviewers and a shared final answer.">
   <meta name="color-scheme" content="light dark">
   <title>Collaborator · Local workspace</title>
-  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="/icon.svg?v=2" type="image/svg+xml">
   <script src="/theme.js"></script>
   <link rel="stylesheet" href="/style.css">
   <script type="module" src="/app.js"></script>
 </head>
 <body>
   <aside class="sidebar">
-    <a class="brand" href="/" aria-label="Collaborator home"><img src="/icon.svg" width="32" height="32" alt="">Collaborator <small>0.5</small></a>
+    <a class="brand" href="/" aria-label="Collaborator home">
+      <svg aria-hidden="true" viewBox="0 0 1066 220"><use href="/icon.svg?v=2#logo"></use></svg>
+      <small>0.5</small>
+    </a>
     <button class="button primary wide" id="new-session"><span aria-hidden="true">＋</span> New session</button>
     <div class="nav-heading">SESSIONS</div>
     <nav id="session-list" aria-label="Saved sessions"></nav>
