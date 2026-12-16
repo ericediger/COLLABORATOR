@@ -1,6 +1,13 @@
-# Collaborator 0.5.2
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="public/brand/collaborator-dark.png">
+    <img src="public/brand/collaborator-light.png" width="520" alt="Collaborator">
+  </picture>
+</h1>
 
-Give two models one assignment. They draft independently, review each other’s work, and refine a shared answer. Collaborator only marks a version **Jointly approved** after both reviewers endorse that exact text. If they disagree, you can give them a ruling or keep a reviewed version with its reservations.
+**Collaborator 0.5.2** gives two authors the same assignment, system prompt and reference files. By default, GPT and Claude draft independently, review each other’s work and refine a shared answer. A version earns **Jointly approved** only when both endorse that exact text.
+
+**You break ties.** Before you give the authors a ruling or keep a version with reservations, you can [ask Gemini to explain the disagreement](#gemini-as-facilitator).
 
 ## Run from source
 
@@ -24,7 +31,7 @@ If you have a packaged Apple silicon build, unzip it into a writable folder, kee
 ## First run
 
 1. Choose **Try a practice run** for a demonstration with fixed sample text. Practice makes no provider requests and costs nothing.
-2. Open **API keys · app settings** for a live run. Save an OpenAI key and an Anthropic key. **Check connection** checks catalog access. A catalog response alone cannot verify generation permissions.
+2. Open **API keys · app settings** for a live run. Save an OpenAI key and an Anthropic key. Add a Gemini key only if you want live [facilitator chat](#gemini-as-facilitator). **Check connection** checks catalog access. A catalog response alone cannot verify generation permissions.
 3. Add an optional **System prompt**. Use **Save** to name it or set a workspace default. **Saved prompts** lets you reuse or remove one. Both authors receive the same system instructions plus the rules for their current step.
 4. Add **References** by dropping files, pasting text or choosing a project library. Check the files you want both models to see. Leave **Web research** off to work from the supplied material.
 5. Enter **Your prompt** and choose **Start collaboration**. **Save for later** creates a run without starting any paid requests. Advanced settings include a title, evaluation criteria, models, rates, workflow and round limit.
@@ -37,6 +44,19 @@ New setups use the following pair, including repeat runs and Quick bounce. Choos
 | B | [Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview) · Extra | `claude-fable-5-2` | [`output_config.effort = xhigh`](https://platform.claude.com/docs/en/build-with-claude/effort) |
 
 The model menus also include previous choices, account lookup and custom API IDs. Other models need structured JSON output support. Custom IDs default to provider effort. Access depends on your API account. If a new run encounters a missing key or an explicit HTTP 401 on its initial authentication check, it stops before sending either model the prompt. Update the key, check the connection and select **Resume / retry**. Providers may restrict model lookup separately, so other lookup failures allow the actual requests to proceed.
+
+## Gemini as facilitator
+
+Open **Facilitator** during a run to talk through a decision with **Gemini 3.8 Flash**. It can explain each author’s position, point out gaps in the evidence and help you phrase a ruling. Gemini has no vote and cannot approve a draft.
+
+Suppose the draft says a new process will cut costs by 20% and one reviewer objects.
+
+1. In **Question or guidance**, type “Why is the reviewer questioning the 20% figure?” and choose **Ask facilitator**. Gemini might point out that the study measured time saved, while the draft claims a financial saving. The app keeps this exchange out of the authors’ instructions. A paused run stays paused.
+2. After checking the study, type “Report the 20% time saving. Remove the claim about costs.” Choose **Send to both & continue**. The app sends your exact words to both authors, answers any pending decisions and resumes work. You can do this without a Gemini key.
+
+If you see **Technical problem · no ruling requested**, try asking “Which step failed, and what work is saved?” Gemini can explain the recorded status. You choose when to **Resume / retry**.
+
+Each live question sends Google the chat history and a snapshot of the run. This includes the brief, criteria, clarifications, current shared draft, reviews, discussion, saved research, pending decisions and recent request status. These can contain details from your files. Gemini can read saved research but cannot start a search. The run’s cost estimate excludes facilitator chat.
 
 ## What happens after Start
 
@@ -79,7 +99,6 @@ For standard runs, version 0.5.2 uses a dedicated HTTP connection pool for gener
 - **Pause** lets in-flight requests settle and prevents new ones. **Stop** attempts to cancel outstanding requests. Providers may still charge for completed work. **Give direction** records a clarification and requests fresh work on the affected step.
 - Failures pause for explicit retry. Successful peer work is retained. An interrupted response cannot approve a draft. On restart, unfinished requests become unknown and the session pauses without replaying them.
 - Earlier two-candidate sessions keep their original review and selection history. **Continue toward one agreed output** prepares an explicit conversion and pauses before new requests. Older Gemini author sessions can still be read or exported. Choose supported authors on a new run to continue.
-- **Facilitator** opens optional Gemini chat. Asking a question shares a run snapshot and chat history with Gemini. A facilitator reply cannot approve a draft. **Send to both & continue** sends your own text as direction and can answer pending decisions. This action works without a Gemini key.
 
 ## Requests and charges
 
